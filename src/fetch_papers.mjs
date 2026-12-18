@@ -33,13 +33,29 @@ function parseArgs() {
   return opts;
 }
 
+const HEADERS = { "User-Agent": "MoralInjuryResearchBot/1.0 (research aggregator)" };
+// Optional: an NCBI API key raises PubMed's limit from 3 to 10 requests/s.
+const API_KEY = process.env.NCBI_API_KEY ? `&api_key=${encodeURIComponent(process.env.NCBI_API_KEY)}` : "";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// PubMed answers HTTP 429 when requests come too fast (shared GitHub runner IPs
+// make this common). Wait and retry instead of giving up on the whole run.
+async function fetchWithRetry(url, timeoutMs, label, attempts = 5) {
+  for (let i = 0; i < attempts; i++) {
+    const resp = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
+    if (resp.ok) return resp;
+    const retryable = resp.status === 429 || resp.status >= 500;
+    if (!retryable || i === attempts - 1) throw new Error(`${label} HTTP ${resp.status}`);
+    const retryAfter = Number(resp.headers.get("retry-after"));
+    const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2000 * 2 ** i;
+    console.error(`[WARN] ${label} HTTP ${resp.status}, retrying in ${Math.round(wait / 1000)}s (${i + 1}/${attempts - 1})`);
+    await sleep(wait);
+  }
+}
+
 async function searchPapers(query, retmax) {
-  const url = `${PUBMED_SEARCH}?db=pubmed&term=${encodeURIComponent(query)}&retmax=${retmax}&sort=date&retmode=json`;
-  const resp = await fetch(url, {
-    headers: { "User-Agent": "MoralInjuryResearchBot/1.0 (research aggregator)" },
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!resp.ok) throw new Error(`PubMed search HTTP ${resp.status}`);
+  const url = `${PUBMED_SEARCH}?db=pubmed&term=${encodeURIComponent(query)}&retmax=${retmax}&sort=date&retmode=json${API_KEY}`;
+  const resp = await fetchWithRetry(url, 30000, "PubMed search");
   const data = await resp.json();
   return data?.esearchresult?.idlist || [];
 }
@@ -47,12 +63,8 @@ async function searchPapers(query, retmax) {
 async function fetchDetails(pmids) {
   if (!pmids.length) return [];
   const ids = pmids.join(",");
-  const url = `${PUBMED_FETCH}?db=pubmed&id=${ids}&retmode=xml`;
-  const resp = await fetch(url, {
-    headers: { "User-Agent": "MoralInjuryResearchBot/1.0 (research aggregator)" },
-    signal: AbortSignal.timeout(60000),
-  });
-  if (!resp.ok) throw new Error(`PubMed fetch HTTP ${resp.status}`);
+  const url = `${PUBMED_FETCH}?db=pubmed&id=${ids}&retmode=xml${API_KEY}`;
+  const resp = await fetchWithRetry(url, 60000, "PubMed fetch");
   const xml = await resp.text();
 
   const papers = [];
@@ -114,6 +126,7 @@ async function main() {
     } catch (err) {
       console.error(`[WARN] Query failed: ${err.message}`);
     }
+    await sleep(API_KEY ? 150 : 400); // stay under PubMed's per-second limit
   }
 
   const pmidList = [...allPmids].slice(0, opts.maxPapers);
@@ -121,6 +134,7 @@ async function main() {
 
   let papers = [];
   if (pmidList.length > 0) {
+    await sleep(1000);
     papers = await fetchDetails(pmidList);
     console.error(`[INFO] Fetched details for ${papers.length} papers`);
   }
