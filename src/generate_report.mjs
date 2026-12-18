@@ -5,7 +5,9 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const API_BASE = (process.env.NVIDIA_API_BASE || "https://integrate.api.nvidia.com/v1").replace(/\/+$/, "");
-const MODEL_CHAIN = ["nvidia/nemotron-3-super-120b-a12b", "nvidia/nemotron-3-nano-30b-a3b"];
+// nemotron-3-super-120b-a12b (EOL 2026-10-03) and nemotron-3-nano-30b-a3b
+// (EOL 2026-09-01) were retired by NVIDIA and now return HTTP 410 Gone.
+const MODEL_CHAIN = ["nvidia/nemotron-3.5-lightning-30b-a3b", "nvidia/nemotron-3-ultra-550b-a55b"];
 const MAX_TOKENS = 16384;
 const TIMEOUT_MS = 480000;
 const MAX_RETRIES = 3;
@@ -275,7 +277,7 @@ function generateHtml(analysis) {
   const allPapers = analysis.all_papers || [];
   const keywords = analysis.keywords || [];
   const topicDist = analysis.topic_distribution || {};
-  const modelUsed = analysis._model || "nvidia/nemotron-3-super-120b-a12b";
+  const modelUsed = analysis._model || MODEL_CHAIN[0];
 
   const topPicksHtml = topPicks
     .map((p) => {
