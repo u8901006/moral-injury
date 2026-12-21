@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Moral Injury Research &middot; 道德創傷研究文獻日報 &middot; 2026年12月21日</title>
+<meta name="description" content="2026年12月21日 道德創傷研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .footer-links { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .footer-links-grid { display: grid; gap: 12px; }
+  .footer-link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .footer-link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .footer-link-icon { font-size: 28px; flex-shrink: 0; }
+  .footer-link-text { flex: 1; }
+  .footer-link-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .footer-link-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .footer-link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .footer-link-card { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🛡️</div>
+    <div class="header-text">
+      <h1>Moral Injury Research &middot; 道德創傷研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月21日（週一）</span>
+        <span class="badge badge-count">📊 19 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於道德創傷（MI）在醫療專業人員中的流行與影響機制。多篇研究探討了 MI 與燒盪、韌性、AI 素養及制度性背叛之間的關聯，顯示系統性因素是產生 MI 的核心驅動力，個體層面的介入（如道德修復、同理心訓練）日益受關注。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Moral injury and professional quality of life among Hong Kong nurses caring for trauma-exposed patients: The serial mediating roles of resilience and job satisfaction.</h3>
+          <p class="journal-source">The American journal of orthopsychiatry &middot; Moral injury and professional quality of life among Hong Kong nurses caring for trauma-exposed patients: The serial mediating roles of resilience and job satisfaction.</p>
+          <p>港大護理人員研究揭露，道德創傷透過韌性與職場滿意度串聯媒介，顯著預示較高的燒盪與次級創傷壓力，較低的職業滿意度，證實 MI 是影響護理品質的關鍵變項，針對性專業認同訓練刻不容緩。</p>
+          
+        <div class="pico-grid">
+          <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">252名香港照護創傷患者的註冊護士</span></div>
+          <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（觀察性研究}</span></div>
+          <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+          <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">專業生活品質（燒盪、同級創傷壓力、職業滿意度）</span></div>
+        </div>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">護理人員</span><span class="tag">燒盪</span><span class="tag">韌性</span><span class="tag">職場滿意度</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43203236/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🔧</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>From Moral Injury to Moral Repair: Individual Recovery and Collective Wounds.</h3>
+          <p class="journal-source">Nursing in critical care &middot; From Moral Injury to Moral Repair: Individual Recovery and Collective Wounds.</p>
+          <p>英國愛爾蘭重症護理師的質性研究，探討從道德創傷到道德修復的路徑，發現修復非指回疫情前狀態，而是重建身份、關係與意義，個體修復往往在組織修復缺位的情況下進行。</p>
+          
+        <div class="pico-grid">
+          <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">英國愛爾蘭20名重症護理師</span></div>
+          <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（質性訪談研究}</span></div>
+          <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+          <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">道德修復的主觀體驗與旅程</span></div>
+        </div>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">道德修復</span><span class="tag">重症護理</span><span class="tag">質性研究</span><span class="tag">COVID-19</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133614/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Moral Distress, Moral Injury, Moral Courage and Resilience Among Nurses: A Cross-Sectional Study.</h3>
+          <p class="journal-source">Journal of nursing scholarship &middot; Moral Distress, Moral Injury, Moral Courage and Resilience Among Nurses: A Cross-Sectional Study.</p>
+          <p>歐洲護理人員研究檢視四大構念（困擾、創傷、勇氣、韌性）關係，發現道德勇氣與道德困擾呈正相關，這與常見觀點相反，提示組織層面必須提供結構化的倫理支持，而非單純依賴個人特質。</p>
+          
+        <div class="pico-grid">
+          <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">362名來自croatia的護理人員</span></div>
+          <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（跨-sectional研究}</span></div>
+          <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+          <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">四大倫理構念間的相關性與預測因子</span></div>
+        </div>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">道德困擾</span><span class="tag">道德勇氣</span><span class="tag">道德韌性</span><span class="tag">護理人員</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43145722/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>A commentary on Ergezen, Ergezen, Kaya, and Efe (2026) "moral distress in pediatric nurses: The influence of spiritual care competence and professional values".</h3>
+          <p class="journal-source">Journal of pediatric nursing &middot; A commentary on Ergezen, Ergezen, Kaya, and Efe (2026) "moral distress in pediatric nurses: The influence of spiritual care competence and professional values".</p>
+          <p>評論文透過文獻綜述連結精神照護能力與專業價值，點出在小兒護理情境下，提升靈性照護能力作為降低道德困擾與預防道德創傷的重要策略。</p>
+          
+        <div class="pico-grid">
+          <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">小兒護理人員</span></div>
+          <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">精神照護能力介入</span></div>
+          <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未明確對照組</span></div>
+          <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">道德困擾程度與專業價值一致性</span></div>
+        </div>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">道德困擾</span><span class="tag">靈性/宗教</span><span class="tag">護理人員</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211238/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">⚖️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Between duty and constraint: a qualitative systematic review of healthcare providers' ethical challenges and moral stressors in caring for undocumented migrants.</h3>
+          <p class="journal-source">International journal of qualitative studies on health and well-being &middot; Between duty and constraint: a qualitative systematic review of healthcare providers' ethical challenges and moral stressors in caring for undocumented migrants.</p>
+          <p>系统性回顾揭霫，照護無證移民患者造成的道德壓力不僅是個體臨床困境，更是系統性結構造成的道德負擔轉嫁，提供者面臨法律約束、資源匱乏與專業義務衝突，核心係題為倫理負擔轉嫁。</p>
+          
+        <div class="pico-grid">
+          <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">照護無證移民的醫療提供者</span></div>
+          <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（系統性回顧}</span></div>
+          <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+          <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">倫理挑戰、道德壓力與應對機制</span></div>
+        </div>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">制度性背叛</span><span class="tag">系統性回顧</span><span class="tag">職場倫理</span><span class="tag">難民/戰爭</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42424379/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">N/A</span>
+            <span class="utility-low">N/A實用性</span>
+          </div>
+          <h3>Moral injury and professional quality of life among Hong Kong nurses caring for trauma-exposed patients: The serial mediating roles of resilience and job satisfaction.</h3>
+          <p class="journal-source">The American journal of orthopsychiatry &middot; Moral injury and professional quality of life among Hong Kong nurses caring for trauma-exposed patients: The serial mediating roles of resilience and job satisfaction.</p>
+          <p>(見rank 1重複條目，實則為同一篇，此處省略以避免冗餘)</p>
+          
+          <div class="card-footer">
+            
+            <a href="N/A" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>When a colleague crosses a moral line: differentiating anger, disgust, and contempt across workplace transgressions.</h3>
+          <p class="journal-source">Cognition & emotion &middot; When a colleague crosses a moral line: differentiating anger, disgust, and contempt across workplace transgressions.</p>
+          <p>職場道德越界情緒研究分類不同越界行為誘發之情緒（憤怒、厭惡、輕視），雖非直接研究MI，但對理解道德衝突產生的情緒後果與職場人際機制具有重要啟發。</p>
+          
+        <div class="pico-grid">
+          <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">125名德國員工與239個工作 dyad</span></div>
+          <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（實驗研究}</span></div>
+          <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+          <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">不同道德線索誘發的情緒類型</span></div>
+        </div>
+          <div class="card-footer">
+            <span class="tag">職場倫理</span><span class="tag">憤怒</span><span class="tag">厭惡</span><span class="tag">輕視</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43210254/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Resident Experiences With Discharges Against Medical Advice in Trauma and Acute Care Surgery: Implications for Wellbeing and Professional Development.</h3>
+          <p class="journal-source">Journal of surgical education</p>
+          <p>創傷外科住院醫師探討對醫囑拒絕出院（AMA）的體驗，發現情緒負擔、臨床準備不足與系統性限制是主要來源，可能誘發道德困擾與專業發展中斷，需要標準化協議與訓練。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">住院醫師</span><span class="tag">燒盪</span><span class="tag">系統性限制</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205163/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Mapping of Intensive-care Nurses' Distress (MIND): A national secondary qualitative content analysis of 450 nurses.</h3>
+          <p class="journal-source">International journal of nursing studies advances</p>
+          <p>伊朗全國重症護理師國 secondary 質性分析，發現資源匱乏與道德困擾是最常見壓力來源，透過定性 taxonomy 條碼化呈現職場 distress 結構，具有代表性。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">重症護理</span><span class="tag">質性研究</span><span class="tag">資源匱乏</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43214411/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Operating room nurses' experiences of ethical decision-making under hierarchical authority.</h3>
+          <p class="journal-source">Nursing ethics</p>
+          <p>手術室護理師在階層權威下的倫理決策體驗，揭示護理師在安全檢查面對主刀醫師指令時的衰 конфликт與道德痛苦，沉默不代表放棄責任，具職場倫理意義。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">護理人員</span><span class="tag">倫理決策</span><span class="tag">層級權威</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43212677/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧩</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Immediate performance society: A temporal-structural framework for understanding nursing labor and ethical practice.</h3>
+          <p class="journal-source">Nursing ethics</p>
+          <p>提出「即時主義社會」概念，分析護理工作的時間組織如何影響倫理實踐的復機會與道德機能，提出未來 empirical testing 的模型，理論深度高。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">時間壓力</span><span class="tag">理論框架</span><span class="tag">護理倫理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43194367/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌱</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>From belonging to flourishing in medicine: what allows clinicians to come fully alive at work?</h3>
+          <p class="journal-source">Internal medicine journal</p>
+          <p>探討臨床醫生在工作中「繁榮」的條件，認為歸屬感、發言權與貢獻感是必要基礎，旨在透過聆聽與共同行動創造繁榮空間，屬於哲學/方向性文章。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">醫療從業者</span><span class="tag">歸屬感</span><span class="tag">繁榮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43200681/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Clinician Autonomy Endures.</h3>
+          <p class="journal-source">NEJM catalyst innovations in care delivery</p>
+          <p>NEJM catalyst 投資委員會調查指出醫療人員自主性與標準化護理之間的平衡被認為恰當，但患者照護各方面的道德困擾很常見，提醒自主性並非萬能解。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">醫療人員</span><span class="tag">自主性</span><span class="tag">標準化護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43196649/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Fear of institutional betrayal as a predictor of campus health service use intentions in a sexual violence context.</h3>
+          <p class="journal-source">Journal of health psychology</p>
+          <p>性暴力背景下對機構背叛的恐懼預測健康服務使用意願，雖非醫療創傷焦點，但制度性背叛概念與道德創傷研究有概念重疊價值。</p>
+          <div class="card-footer">
+            <span class="tag">制度性背叛</span><span class="tag">性暴力</span><span class="tag">機構背叛</span><span class="tag">心理預測</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207396/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Getting by "With a Little Help From My Friends": Collegial and peer support in allergy-immunology.</h3>
+          <p class="journal-source">The journal of allergy and clinical immunology. Global</p>
+          <p>複習同儕支援與同儷網絡對緩解臨床人員因醫療錯誤、自主性喪失等產生的道德創傷與燒盪的作用，同儕支援作為重要緩衝資源。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">同儕支援</span><span class="tag">燒盪</span><span class="tag">同儷網絡</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43066102/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚕️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Physician Impact and Toll of Surgical Complications.</h3>
+          <p class="journal-source">The Urologic clinics of North America</p>
+          <p>手術併發症對外科醫生心理福祉、專業行為與職業生涯的衝擊，歸類為「第二受害者」現象，強調同儕支援與 morbidity & morality 大會重組對紓緩的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">外科醫生</span><span class="tag">第二受害者</span><span class="tag">同儕支援</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43009228/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Moral Distress, Burnout, and the Intensive Care Unit Environment.</h3>
+          <p class="journal-source">Critical care clinics</p>
+          <p>文章闡述重症盡ケア環境中道德困擾與燒盪的關係，認為道德困擾是燒盪的前駆，強調系統層面倫理諮詢與組織變革對紓解根本原因的必要性。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">燒盪</span><span class="tag">重症監護</span><span class="tag">系統性干預</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43003538/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤝</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Implementation of an Institutional Physician and Advanced Practicing Provider Peer Support Program.</h3>
+          <p class="journal-source">Journal of patient safety</p>
+          <p>大型學術醫療中心實施全院醫療人員與進階實踐提供者特定同儕支援計畫，證實具可行性，透過同儕支持減少情緒困擾、促進韌性與降低離職意願，是緩解道德創傷的實際方案。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">同儕支援</span><span class="tag">第二受害者</span><span class="tag">實施計畫</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42206613/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍💼</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>"Part of a cog, of a system; a system that's broken": social workers' experiences of moral injury in England.</h3>
+          <p class="journal-source">International journal of qualitative studies on health and well-being</p>
+          <p>英國社工經驗道德創傷研究，發現資源有限、跨專業衝突與低質量照護是主要來源，專業無力感、愧疚、背叛感與無助感顯著，建議透過 formal support 建立 psychosocial resilience。</p>
+          <div class="card-footer">
+            <span class="tag">道德創傷</span><span class="tag">社會工作</span><span class="tag">資源限制</span><span class="tag">專業無力感</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41851959/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+        <div class="topic-row">
+          <span class="topic-name">道德創傷</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+          <span class="topic-count">12</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">PTSD</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+          <span class="topic-count">3</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">護理人員</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+          <span class="topic-count">8</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">制度性背叛</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+          <span class="topic-count">3</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">燒盪</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:42%"></div></div>
+          <span class="topic-count">5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">道德修復</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+          <span class="topic-count">2</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">職場倫理</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+          <span class="topic-count">3</span>
+        </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">道德創傷</span><span class="keyword">護理人員</span><span class="keyword">系統性背叛</span><span class="keyword">韌性</span><span class="keyword">介入治療</span></div></div>
+
+  <div class="footer-links">
+    <div class="footer-links-grid">
+      <a href="https://www.leepsyclinic.com/" class="footer-link-card" target="_blank">
+        <span class="footer-link-icon">🏥</span>
+        <span class="footer-link-text"><span class="footer-link-title">李政洋身心診所首頁</span><span class="footer-link-desc">專業身心科門診服務</span></span>
+        <span class="footer-link-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="footer-link-card" target="_blank">
+        <span class="footer-link-icon">📬</span>
+        <span class="footer-link-text"><span class="footer-link-title">訂閱電子報</span><span class="footer-link-desc">接收最新心理健康資訊</span></span>
+        <span class="footer-link-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="footer-link-card" target="_blank">
+        <span class="footer-link-icon">☕</span>
+        <span class="footer-link-text"><span class="footer-link-title">Buy Me a Coffee</span><span class="footer-link-desc">支持此計畫持續運作</span></span>
+        <span class="footer-link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/moral-injury">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
